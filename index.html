@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anthony Ajibodun — Writer & Editor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink:         #1C2942;
+      --ink-deep:    #141D30;
+      --amber:       #C9933A;
+      --amber-light: #D4A84B;
+      --cream:       #EEE9DF;
+      --cream-dim:   #C8C2B8;
+      --slate:       #7A8BA8;
+      --card:        #243050;
+      --card-border: #2E3D60;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--ink);
+      color: var(--cream);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 4rem;
+      background: rgba(28, 41, 66, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .nav-name {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--cream);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      align-items: center;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.82rem;
+      color: var(--slate);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--cream); }
+
+    .btn-nav {
+      color: var(--ink-deep) !important;
+      background: var(--amber);
+      padding: 0.55rem 1.4rem;
+      border-radius: 4px;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+    .btn-nav:hover { background: var(--amber-light) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 8rem 4rem 5rem 6rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent,
+        transparent 31px,
+        rgba(201, 147, 58, 0.07) 31px,
+        rgba(201, 147, 58, 0.07) 32px
+      );
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: 0; bottom: 0;
+      left: 3.8rem;
+      width: 1px;
+      background: rgba(201, 147, 58, 0.18);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      max-width: 820px;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 2rem;
+    }
+
+    .hero-headline {
+      font-size: clamp(3rem, 6vw, 6rem);
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--cream);
+      margin-bottom: 1.8rem;
+    }
+
+    .hero-headline em {
+      font-style: italic;
+      font-weight: 300;
+      color: var(--amber);
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--slate);
+      max-width: 500px;
+      line-height: 1.85;
+      margin-bottom: 3rem;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--amber);
+      color: var(--ink-deep);
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 0.88rem 2rem;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .btn-primary:hover { background: var(--amber-light); }
+
+    .btn-secondary {
+      display: inline-block;
+      border: 1px solid var(--card-border);
+      color: var(--cream-dim);
+      font-size: 0.85rem;
+      padding: 0.88rem 2rem;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-secondary:hover { border-color: var(--slate); color: var(--cream); }
+
+    /* ── SHARED ── */
+    .section-block { padding: 6rem 4rem; }
+
+    .section-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 3rem;
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+    .section-label::after {
+      content: '';
+      display: inline-block;
+      height: 1px;
+      width: 36px;
+      background: rgba(201, 147, 58, 0.4);
+    }
+
+    /* ── ABOUT ── */
+    .dark-section {
+      background: var(--ink-deep);
+      border-top: 1px solid var(--card-border);
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-headline {
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--cream);
+    }
+
+    .about-text {
+      font-size: 0.97rem;
+      color: var(--slate);
+      line-height: 1.9;
+      margin-bottom: 1.1rem;
+    }
+
+    .about-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 2rem;
+    }
+
+    .tag {
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--amber);
+      border: 1px solid rgba(201, 147, 58, 0.28);
+      padding: 0.28rem 0.8rem;
+      border-radius: 3px;
+    }
+
+    /* ── WORK ── */
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.4rem;
+    }
+
+    .work-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 6px;
+      padding: 2.2rem;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+    .work-card:hover {
+      border-color: rgba(201, 147, 58, 0.45);
+      transform: translateY(-4px);
+    }
+
+    .work-type {
+      font-size: 0.65rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 1rem;
+    }
+
+    .work-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--cream);
+      line-height: 1.25;
+      margin-bottom: 0.9rem;
+    }
+
+    .work-desc {
+      font-size: 0.88rem;
+      color: var(--slate);
+      line-height: 1.78;
+    }
+
+    /* ── SERVICES ── */
+    .services-header {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 5rem;
+      align-items: end;
+      margin-bottom: 4rem;
+    }
+
+    .services-headline {
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      font-weight: 600;
+      color: var(--cream);
+      line-height: 1.25;
+    }
+
+    .services-intro {
+      font-size: 0.95rem;
+      color: var(--slate);
+      line-height: 1.9;
+    }
+
+    .services-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      border-top: 1px solid var(--card-border);
+    }
+
+    .service-item {
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--card-border);
+      display: flex;
+      gap: 1.4rem;
+      align-items: flex-start;
+    }
+    .service-item:nth-child(odd) {
+      padding-right: 3rem;
+      border-right: 1px solid var(--card-border);
+    }
+    .service-item:nth-child(even) { padding-left: 3rem; }
+
+    .service-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--amber);
+      margin-top: 0.65rem;
+      flex-shrink: 0;
+    }
+
+    .service-name {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--cream);
+      margin-bottom: 0.3rem;
+    }
+
+    .service-desc {
+      font-size: 0.84rem;
+      color: var(--slate);
+      line-height: 1.72;
+    }
+
+    /* ── CONTACT ── */
+    .contact-wrap {
+      max-width: 580px;
+    }
+
+    .contact-headline {
+      font-size: clamp(2rem, 3.2vw, 3rem);
+      font-weight: 600;
+      color: var(--cream);
+      line-height: 1.2;
+      margin-bottom: 1.3rem;
+    }
+
+    .contact-text {
+      font-size: 0.95rem;
+      color: var(--slate);
+      line-height: 1.9;
+      margin-bottom: 2rem;
+    }
+
+    .contact-line {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: 0.88rem;
+      color: var(--cream-dim);
+      margin-top: 1rem;
+    }
+
+    .contact-line svg {
+      width: 15px;
+      height: 15px;
+      stroke: var(--amber);
+      fill: none;
+      stroke-width: 1.8;
+      flex-shrink: 0;
+    }
+
+    .whatsapp-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      background: #25D366;
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 0.85rem 1.6rem;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: background 0.2s;
+      width: fit-content;
+    }
+    .whatsapp-btn:hover { background: #1ebe5d; }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 2rem 4rem;
+      border-top: 1px solid var(--card-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-name {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--slate);
+    }
+
+    .footer-copy {
+      font-size: 0.73rem;
+      color: var(--card-border);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 820px) {
+      nav { padding: 1.1rem 1.5rem; }
+      .nav-links li:not(:last-child) { display: none; }
+
+      .hero { padding: 7rem 1.5rem 4rem 3rem; }
+      .hero::after { left: 1.4rem; }
+
+      .section-block { padding: 4rem 1.5rem; }
+
+      .about-grid,
+      .services-header { grid-template-columns: 1fr; gap: 2.5rem; }
+
+      .work-grid { grid-template-columns: 1fr; }
+
+      .services-list { grid-template-columns: 1fr; }
+      .service-item:nth-child(odd) { padding-right: 0; border-right: none; }
+      .service-item:nth-child(even) { padding-left: 0; }
+
+      footer { flex-direction: column; gap: 0.4rem; text-align: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .work-card { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#home" class="nav-name">Anthony Ajibodun</a>
+    <ul class="nav-links">
+      <li><a href="javascript:void(0)" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">Services</a></li>
+      <li><a href="javascript:void(0)" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">About</a></li>
+      <li><a href="javascript:void(0)" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})" class="btn-nav">Work with me</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <p class="hero-eyebrow">Writer · Editor · Storyteller</p>
+      <h1 class="hero-headline">
+        Good writing<br>
+        is hard to find.<br>
+        <em>Here it is.</em>
+      </h1>
+      <p class="hero-sub">
+        I write for people who care about what their words say about them. Whether it's a business article, a story, or something personal — I make sure it reads the way it should.
+      </p>
+      <div class="hero-cta">
+        <a href="javascript:void(0)" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})" class="btn-primary">What I offer</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section-block dark-section" id="about">
+    <div class="section-inner">
+      <p class="section-label">About</p>
+      <div class="about-grid">
+        <div>
+          <h2 class="about-headline">I've worked in the real world. That shows in my writing.</h2>
+        </div>
+        <div>
+          <p class="about-text">
+            Before I became a full-time writer, I spent years in sales, regional management, and digital marketing. I studied Computer Engineering. I've sat across from clients, managed teams, and understood what it takes to get people to listen.
+          </p>
+          <p class="about-text">
+            All of that shapes how I write. I don't just put words on a page — I think about who's reading, what they need to feel, and what should happen next. That's what makes the difference between writing that works and writing that doesn't.
+          </p>
+          <p class="about-text">
+            I work with businesses that need content and individuals who have a story to tell. If you need someone who gets both the creative and the practical side of writing, that's me.
+          </p>
+          <div class="about-tags">
+            <span class="tag">Fiction</span>
+            <span class="tag">Content Writing</span>
+            <span class="tag">Article Editing</span>
+            <span class="tag">Ghostwriting</span>
+            <span class="tag">Memoir</span>
+            <span class="tag">Business Writing</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section-block dark-section" id="services">
+    <div class="section-inner">
+      <p class="section-label">Services</p>
+      <div class="services-header">
+        <h2 class="services-headline">What I can do for you.</h2>
+        <p class="services-intro">
+          I keep it simple — you tell me what you need, I tell you if I can do it well. I only take on work I'm confident about, which means you get writing you can actually use.
+        </p>
+      </div>
+      <div class="services-list">
+        <div class="service-item">
+          <div class="service-dot"></div>
+          <div>
+            <p class="service-name">Article & Content Writing</p>
+            <p class="service-desc">Original pieces written with a clear purpose — not just words to fill a page.</p>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="service-dot"></div>
+          <div>
+            <p class="service-name">Editing & Rewriting</p>
+            <p class="service-desc">If your draft isn't working, I'll find out why and fix it — whether that means light editing or starting over.</p>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="service-dot"></div>
+          <div>
+            <p class="service-name">Collaborative Fiction</p>
+            <p class="service-desc">Co-writing novels or story projects — I'm good at keeping the plot moving and the characters believable over a long arc.</p>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="service-dot"></div>
+          <div>
+            <p class="service-name">Ghostwriting</p>
+            <p class="service-desc">Your ideas, written in your voice. I stay invisible — the work is entirely yours.</p>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="service-dot"></div>
+          <div>
+            <p class="service-name">Business & Marketing Copy</p>
+            <p class="service-desc">Web pages, proposals, pitches, brand copy — writing that makes people take you seriously.</p>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="service-dot"></div>
+          <div>
+            <p class="service-name">Memoir & Personal Writing</p>
+            <p class="service-desc">Helping you turn your experiences into a story that's worth reading — structured, honest, and written well.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section-block" id="contact">
+    <div class="section-inner">
+      <p class="section-label">Contact</p>
+      <div class="contact-wrap">
+        <h2 class="contact-headline">Have a project in mind? Let's talk.</h2>
+        <p class="contact-text">
+          Tell me what you're working on and what you need. No long process — just a conversation to see if we're a good fit.
+        </p>
+        <a href="https://wa.me/2348137907181" target="_blank" rel="noopener" class="whatsapp-btn">
+          <svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:currentColor;flex-shrink:0"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Chat on WhatsApp
+        </a>
+        <div class="contact-line">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+          I usually respond the same day
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-name">Anthony Ajibodun</span>
+    <span class="footer-copy">© 2026 · All rights reserved</span>
+  </footer>
+
+</body>
+</html>
